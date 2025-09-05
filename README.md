@@ -1,6 +1,6 @@
 ## Tarea 1 - Desarrollo Web
 
-## Descripcion 
+## Descripción 
 Esta tarea incluye la implementación de 5 archivos html, 1 css, 5 js y 10 img.
 
 ## Decisiones tomadas FORMULARIO DE INSCRIPCION (form.html)
