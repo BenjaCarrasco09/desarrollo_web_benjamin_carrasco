@@ -1,0 +1,13 @@
+# Entorno virtual
+venv/
+.env
+
+# Archivos temporales de Python
+*.pyc
+__pycache__/
+
+# Configuración de VSCode
+.vscode/
+
+# Subidas o contenido pesado
+uploads/

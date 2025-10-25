@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estadísticas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://code.highcharts.com/highcharts.js"></script> 
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Estadísticas</h1>
+    </header>
+    
+    <main>
+        <div class="grafico">
+            <h2>Cantidad de avisos por día</h2>
+            <figure class="highcharts-figure">
+                <div id="container-linea"></div>
+                <p class="highcharts-description">
+                    El gráfico muestra la cantidad de avisos publicados por día.
+                </p>
+            </figure>
+        </div>
+
+        <div class="grafico">
+            <h2>Avisos por tipo de mascota</h2>
+            <figure class="highcharts-figure">
+                <div id="container-torta"></div>
+                <p class="highcharts-description">
+                    El gráfico de tortas muestra la cantidad de avisos por tipo de mascota.
+                </p>
+            </figure>
+        </div>
+
+        <div class="grafico">
+            <h2>Avisos por mes por tipo de mascota</h2>
+            <figure class="highcharts-figure">
+                <div id="container-barra"></div>
+                <p class="highcharts-description">
+                    El gráfico de barras muestra una comparación de la cantidad de avisos por mes para cada tipo de mascota.
+                </p>
+            </figure>
+        </div>
+
+        <div class="volver">
+            <a href="{{ url_for('portada') }}">Volver a la portada</a>
+        </div>
+    </main>
+    <script src="{{url_for('static', filename='js/estadisticas.js')}}"></script>
+</body>
+</html>
