@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="avisos-tabla">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha publicación</th>
+                <th>Sector</th>
+                <th>Cantidad Tipo Edad</th>
+                <th>Comuna</th>
+                <th>Nota</th>
+                <th>Evaluar</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="aviso : ${avisos}">
+                <td th:text="${aviso.id}"></td>
+                <td th:text="${#temporals.format(aviso.fechaIngreso, 'yyyy-MM-dd')}"></td>
+                <td th:text="${aviso.sector}"></td>
+                <td th:text="|${aviso.cantidad} ${aviso.tipo} ${aviso.edad} ${aviso.unidadMedida == 'a' ? 'años' : 'meses'}|"></td>
+                <td th:text="${avisoService.obtenerNombreComuna(aviso.comunaId)}"></td>
+                <td class="nota-cell" th:id="|nota-${aviso.id}|">
+                    <span th:if="${avisoService.calcularPromedioNotas(aviso.id)}" 
+                          th:text="${#numbers.formatDecimal(avisoService.calcularPromedioNotas(aviso.id), 1, 1)}"></span>
+                    <span th:unless="${avisoService.calcularPromedioNotas(aviso.id)}">-</span>
+                </td>
+                <td>
+                    <button class="evaluar-btn" 
+                            th:onclick="|evaluarAviso(${aviso.id})|">
+                        Evaluar
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</html>
